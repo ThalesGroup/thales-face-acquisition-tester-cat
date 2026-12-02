@@ -1,0 +1,9 @@
+kornia
+matplotlib
+numpy==2.2.6
+opencv-python
+pillow
+scikit-learn
+scipy
+torch
+torchvision
