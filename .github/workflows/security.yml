@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 THALES
+#
+# SPDX-License-Identifier: MIT
+
+# Security and compliance gate: SBOM, dependency vulnerabilities, SAST,
+# secrets, IaC, licenses and SPDX headers, run by oss-analyzer's reusable
+# workflow (https://github.com/ThalesGroup/oss-analyzer). The report is
+# uploaded as the `security-report` artifact and summarized in a PR comment.
+# Project settings, if any, go in security/ (policy-global.yml,
+# policy-licenses.yml, policy-semgrep.yml, policy-gitleaks.toml), each one
+# only completing oss-analyzer's defaults.
+# To actually block a PR, make the `gate` job a required status check.
+name: Security
+
+on:
+  pull_request:
+  # Manual run from the Actions tab (also runs the heavy licenses-deep job).
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    # Weekly full analysis (Monday 3am): catches CVEs published since the
+    # last run.
+    - cron: "0 3 * * 1"
+
+jobs:
+  security:
+    # Keep the same ref in `uses:` and `oss-analyzer-ref`.
+    uses: ThalesGroup/oss-analyzer/.github/workflows/security.yml@0.4.2
+    with:
+      oss-analyzer-repository: ThalesGroup/oss-analyzer
+      oss-analyzer-ref: 0.4.2
+    permissions:
+      contents: read
+      pull-requests: write

@@ -14,6 +14,7 @@ This repository contains a modular, research face recognition pipeline designed 
 - Launching the pipeline
 - Example script output
 - Other scripts available to user
+- Security and compliance checks
 - How to cite this work
 - Sources
 
@@ -341,6 +342,12 @@ You obtain:
 Il will extract all use-case information from ``available_configurations.py`` then generates and runs all possible pipeline configurations for that use case.
 
 ``cleanup.py`` removes all pycache folders from the project.
+
+## Security and compliance checks
+
+Every pull request, push to ``main`` and weekly schedule runs [oss-analyzer](https://github.com/ThalesGroup/oss-analyzer) through ``.github/workflows/security.yml``: SBOM, dependency vulnerabilities, SAST, secrets, licenses and SPDX headers, under one policy and one verdict.
+The report is available as the ``security-report`` workflow artifact and summarized in a comment on the pull request.
+Project-specific settings (exceptions, thresholds, license lists) go in a ``security/`` folder, as described in oss-analyzer's [documentation](https://github.com/ThalesGroup/oss-analyzer/blob/main/security/README.md).
 
 ## How to cite this work
 
