@@ -1,4 +1,4 @@
-# Thales' Face Acquisition Test of the Cybersecurity Ai Team
+# Thales' Face Acquisition Tester of the Cybersecurity Ai Team
 
 This repository contains a modular, research face recognition pipeline designed to evaluate deep learning models across the sequential stages of face processing both under benign, adversarial example, and backdoor contexts. **It is inference only** and corresponds to a simplified version of the pipeline used in:
 
