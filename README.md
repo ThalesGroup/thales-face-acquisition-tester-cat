@@ -8,7 +8,7 @@ This repository contains a modular, research face recognition pipeline designed 
 
 **Research use only.** This repository is released for research purposes, to study the security of face recognition systems against backdoor attacks and the development of defenses against bad actors. It is not intended for use in production or in commercial systems.
 
-**Licensing details is found in `LICENSE` and `NOTICE.md`**. Overall, the code in this repository is released under the [MIT License](LICENSE), except for certain files that fall under other licenses. These are listed in [`NOTICE.md`](NOTICE.md). The model weights (hosted on HuggingFace, see `./weights/README.md`) are released under the [CC BY-NC](https://creativecommons.org/licenses/by-nc/4.0/) license and may not be used for commercial purposes.
+**Licensing details are found in `LICENSE` and `NOTICE.md`**. Overall, the code in this repository is released under the [MIT License](LICENSE), except for certain files that fall under other licenses. These are listed in [`NOTICE.md`](NOTICE.md). The model weights (hosted on HuggingFace, see `./weights/README.md`) are released under the [CC BY-NC](https://creativecommons.org/licenses/by-nc/4.0/) license and may not be used for commercial purposes.
 
 ### Table of Content
 
