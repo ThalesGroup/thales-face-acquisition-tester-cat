@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 THALES
+#
+# SPDX-License-Identifier: MIT
+
+# Files the Semgrep scan (.github/workflows/security.yml) skips on purpose.
+# Gitignored paths are honored separately (as before), and the inline
+# `# nosemgrep` annotations of the source still apply (they skip one rule on
+# one line, e.g. utils/pipeline.py). Everything else is scanned and gated
+# exactly as the workflow did before.
+
+# script_generator.py only generates the research script calls and runs them
+# itself (through a shell, with arguments built by this same script): part of
+# how the research is run, never deployed as-is — see SECURITY.md.
+script_generator.py

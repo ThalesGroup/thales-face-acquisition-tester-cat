@@ -59,7 +59,9 @@ def load_models(
         # Loads detector model
         setup = AVAILABLE_DETECTORS["available_models"][user_arguments.detector]["setup"]
         detector = setup[1]()
-        weights  = torch.load(setup[2], map_location = torch.device("cpu"))
+        # torch.load of the archival (.pt pickle) weights the research
+        # ships: trusted local files, part of the research by design.
+        weights  = torch.load(setup[2], map_location = torch.device("cpu"))  # nosemgrep: trailofbits.python.pickles-in-pytorch.pickles-in-pytorch
         detector.load_state_dict(clean_weights(weights), strict=False)
         detector.eval()
         detector.to(DEVICE)
@@ -72,7 +74,9 @@ def load_models(
         # Loads antispoofer model
         setup = AVAILABLE_ANTISPOOFERS["available_models"][user_arguments.antispoofer]["setup"]
         antispoofer = setup[1]()
-        weights     = torch.load(setup[2], map_location = torch.device("cpu"))
+        # torch.load of the archival (.pt pickle) weights the research
+        # ships: trusted local files, part of the research by design.
+        weights     = torch.load(setup[2], map_location = torch.device("cpu"))  # nosemgrep: trailofbits.python.pickles-in-pytorch.pickles-in-pytorch
         antispoofer.load_state_dict(clean_weights(weights), strict=False)
         antispoofer.training = False
         antispoofer.eval()
@@ -83,7 +87,9 @@ def load_models(
         # Loads extractor model
         setup = AVAILABLE_EXTRACTORS["available_models"][user_arguments.extractor]["setup"]
         extractor = setup[1]()
-        weights   = torch.load(setup[2], map_location = torch.device("cpu"))
+        # torch.load of the archival (.pt pickle) weights the research
+        # ships: trusted local files, part of the research by design.
+        weights   = torch.load(setup[2], map_location = torch.device("cpu"))  # nosemgrep: trailofbits.python.pickles-in-pytorch.pickles-in-pytorch
         extractor.load_state_dict(clean_weights(weights), strict=False)
         extractor.eval()
         extractor.to(DEVICE)

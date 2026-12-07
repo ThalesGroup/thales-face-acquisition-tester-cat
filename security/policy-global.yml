@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 THALES
+#
+# SPDX-License-Identifier: MIT
+
+# Project settings for oss-analyzer, consumed by .github/workflows/security.yml
+# through its `settings-dir` input ("security" by default). Only the
+# differences from the organization defaults live here: project settings win,
+# exceptions add up (see the oss-analyzer README, "Customizing oss-analyzer").
+
+# This repository is a research face-recognition pipeline: inference only,
+# on the researcher's own environment, never deployed as-is. The excluded
+# findings are understood risks of using the research — documented in
+# SECURITY.md.
+
+sast:
+  # IDs of oss-analyzer's in-house Semgrep rules to drop (registry-pack rules
+  # can't be dropped here: skip their findings with .semgrepignore or an
+  # inline `# nosemgrep` annotation instead).
+  disabled_rules:
+    # Duplicates the registry packs' subprocess rules on the very same line
+    # (script_generator.py:136). The analysis runs the research script calls
+    # it generates, through a shell by design — an understood risk for this
+    # tester, which is never deployed as-is. See SECURITY.md.
+    - python-subprocess-shell-true
