@@ -353,6 +353,8 @@ Every pull request, push to ``main`` and weekly schedule runs [oss-analyzer](htt
 The report is available as the ``security-report`` workflow artifact and summarized in a comment on the pull request.
 Project-specific settings (exceptions, thresholds, license lists) go in a ``security/`` folder, as described in oss-analyzer's [documentation](https://github.com/ThalesGroup/oss-analyzer/blob/main/security/README.md).
 
+See further details in `SECURITY.md`.
+
 ## How to cite this work
 
 You can cite this work as such:
